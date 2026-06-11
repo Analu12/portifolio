@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ana Luiza Fernandes — Social Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple-deep: #26215C;
+      --purple-mid: #534AB7;
+      --purple-light: #EEEDFE;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555;
+      --text-muted: #888;
+      --border: rgba(0,0,0,0.1);
+      --bg: #FAFAF8;
+      --white: #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250,250,248,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--purple-deep);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--purple-mid); }
+
+    /* HERO */
+    .hero {
+      padding: 140px 2rem 100px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--purple-mid);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 7vw, 72px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--purple-deep);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--purple-mid);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 0.5px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    /* SECTION */
+    .section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 2rem;
+      border-top: 0.5px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* METRICS */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .metric {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+    }
+
+    .metric-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 400;
+      color: var(--purple-deep);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: var(--purple-mid);
+      transform: translateY(-2px);
+    }
+
+    .service-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--purple-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 18px;
+    }
+
+    .service-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* CASES */
+    .case-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      padding: 1.75rem 0;
+      border-bottom: 0.5px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .case-item:first-child { padding-top: 0; }
+    .case-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .case-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .case-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 300;
+      max-width: 360px;
+    }
+
+    .case-result {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .case-result-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--purple-mid);
+    }
+
+    .case-result-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* TESTIMONIAL */
+    .testimonial {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-left: 3px solid var(--purple-mid);
+      border-radius: 0 12px 12px 0;
+      padding: 2rem 2rem 2rem 1.75rem;
+    }
+
+    .testimonial p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      font-style: italic;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-author {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--purple-deep);
+      padding: 80px 2rem;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--white);
+      color: var(--purple-deep);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 14px 32px;
+      border-radius: 999px;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .cta-btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+    .cta-contact {
+      margin-top: 1.5rem;
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .cta-contact a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      border-bottom: 0.5px solid rgba(255,255,255,0.3);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 0.5px solid var(--border);
+    }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .case-result { text-align: left; }
+      .metrics-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-name">Ana Luiza Fernandes</span>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <p class="hero-eyebrow">Social Media Manager</p>
+    <h1>Presença digital que<br><em>gera resultado.</em></h1>
+    <p class="hero-sub">Estratégia de conteúdo para marcas e empreendedores no universo de negócios e empreendedorismo.</p>
+    <div class="hero-tags">
+      <span class="tag">Instagram</span>
+      <span class="tag">LinkedIn</span>
+      <span class="tag">TikTok</span>
+      <span class="tag">YouTube</span>
+      <span class="tag">Meta Ads</span>
+    </div>
+  </section>
+
+  <section class="section fade-in">
+    <p class="section-label">Resultados</p>
+    <div class="metrics-grid">
+      <div class="metric">
+        <div class="metric-value">+20</div>
+        <div class="metric-label">contas gerenciadas</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">180%</div>
+        <div class="metric-label">crescimento médio</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">500k</div>
+        <div class="metric-label">seguidores gerados</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">5+</div>
+        <div class="metric-label">anos de experiência</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" class="section fade-in">
+    <p class="section-label">O que eu faço</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📐</div>
+        <p class="service-title">Gestão de redes</p>
+        <p class="service-desc">Planejamento, calendário editorial e publicação estratégica em todas as plataformas.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✍️</div>
+        <p class="service-title">Criação de conteúdo</p>
+        <p class="service-desc">Copywriting, roteiros e legendas que engajam e convertem seguidores em clientes.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <p class="service-title">Análise de métricas</p>
+        <p class="service-desc">Relatórios mensais e ajuste de estratégia com base em dados reais de performance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <p class="service-title">Tráfego pago</p>
+        <p class="service-desc">Campanhas de mídia paga no Meta Ads para ampliar o alcance e gerar leads qualificados.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="section fade-in">
+    <p class="section-label">Projetos em destaque</p>
+    <div>
+      <div class="case-item">
+        <div>
+          <p class="case-name">Consultoria Empresarial XYZ</p>
+          <p class="case-desc">Construção de autoridade no LinkedIn e Instagram para consultora B2B.</p>
+        </div>
+        <div class="case-result">
+          <p class="case-result-value">+12k seguidores</p>
+          <p class="case-result-label">em 6 meses</p>
+        </div>
+      </div>
+      <div class="case-item">
+        <div>
+          <p class="case-name">Startup de Tecnologia ABC</p>
+          <p class="case-desc">Lançamento de produto com estratégia de conteúdo educativo e orgânico.</p>
+        </div>
+        <div class="case-result">
+          <p class="case-result-value">2,4M impressões</p>
+          <p class="case-result-label">no lançamento</p>
+        </div>
+      </div>
+      <div class="case-item">
+        <div>
+          <p class="case-name">Coach de Negócios — Personal Brand</p>
+          <p class="case-desc">Reposicionamento de marca pessoal e criação de funil de conteúdo.</p>
+        </div>
+        <div class="case-result">
+          <p class="case-result-value">8,7% engajamento</p>
+          <p class="case-result-label">média mensal</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fade-in">
+    <p class="section-label">Depoimento</p>
+    <div class="testimonial">
+      <p>"A Ana Luiza transformou completamente a presença digital da nossa empresa. Em menos de um ano, saímos de 800 para 15 mil seguidores qualificados e dobramos nossa geração de leads pelo Instagram."</p>
+      <p class="testimonial-author">Carlos M. · CEO, Consultoria Empresarial XYZ</p>
+    </div>
+  </section>
+
+  <section id="contato" class="cta-section">
+    <h2>Vamos trabalhar juntos?</h2>
+    <p>Aberta para novos projetos a partir de julho.</p>
+    <a href="mailto:analuiza@email.com" class="cta-btn">Entrar em contato</a>
+    <p class="cta-contact">ou me encontre no <a href="#">Instagram</a> · <a href="#">LinkedIn</a></p>
+  </section>
+
+  <footer>
+    © 2025 Ana Luiza Fernandes · Social Media Manager
+  </footer>
+
+  <script>
+    const els = document.querySelectorAll('.fade-in');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    els.forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>
